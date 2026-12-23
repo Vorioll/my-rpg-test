@@ -1,0 +1,513 @@
+[gd_scene format=3 uid="uid://c2lq7dddyocnc"]
+
+[ext_resource type="Script" uid="uid://3mnlgmtku0an" path="res://character_creation.gd" id="1_r13d2"]
+[ext_resource type="PackedScene" uid="uid://bgyk6rat4rgxc" path="res://scenes/CharacterAvatar.tscn" id="2_q0b5v"]
+
+[node name="CharacterCreation" type="Node2D" unique_id=240839910]
+script = ExtResource("1_r13d2")
+
+[node name="Label" type="Label" parent="." unique_id=701344201]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 222.0
+offset_bottom = 36.0
+theme_override_font_sizes/font_size = 20
+text = "Создание персонажа"
+
+[node name="LineEdit" type="LineEdit" parent="." unique_id=1323248854]
+offset_left = 8.0
+offset_top = 64.0
+offset_right = 182.0
+offset_bottom = 95.0
+
+[node name="CheckButton_Strength" type="CheckButton" parent="." unique_id=1909129031]
+offset_left = 8.0
+offset_top = 104.0
+offset_right = 107.0
+offset_bottom = 135.0
+text = "Силач"
+
+[node name="CheckButton_Thief" type="CheckButton" parent="." unique_id=2135599897]
+offset_left = 8.0
+offset_top = 128.0
+offset_right = 87.0
+offset_bottom = 159.0
+text = "Вор"
+
+[node name="CheckButton_Diplomacy" type="CheckButton" parent="." unique_id=1770824774]
+offset_left = 8.0
+offset_top = 152.0
+offset_right = 139.0
+offset_bottom = 183.0
+text = "Дипломат"
+
+[node name="CheckButton_Paranoic" type="CheckButton" parent="." unique_id=516349651]
+offset_left = 8.0
+offset_top = 176.0
+offset_right = 137.0
+offset_bottom = 207.0
+text = "Параноик"
+
+[node name="CreateButton" type="Button" parent="." unique_id=1764037764]
+offset_left = 1021.0
+offset_top = 580.0
+offset_right = 1134.0
+offset_bottom = 634.0
+text = "Закончить
+создание"
+
+[node name="Label2" type="Label" parent="." unique_id=992569575]
+offset_left = 8.0
+offset_top = 40.0
+offset_right = 179.0
+offset_bottom = 63.0
+text = "Имя"
+
+[node name="Label3" type="Label" parent="." unique_id=423011155]
+offset_left = 768.0
+offset_top = 40.0
+offset_right = 859.0
+offset_bottom = 63.0
+text = "Цвет волос"
+
+[node name="Label4" type="Label" parent="." unique_id=145082911]
+offset_left = 608.0
+offset_top = 104.0
+offset_right = 699.0
+offset_bottom = 127.0
+text = "Цвет глаз"
+
+[node name="Label5" type="Label" parent="." unique_id=1056715263]
+offset_left = 768.0
+offset_top = 168.0
+offset_right = 859.0
+offset_bottom = 191.0
+text = "Рост"
+
+[node name="OptionButton_HairColor" type="OptionButton" parent="." unique_id=2018326541]
+offset_left = 768.0
+offset_top = 64.0
+offset_right = 896.0
+offset_bottom = 95.0
+fit_to_longest_item = false
+
+[node name="OptionButton_EyesColor" type="OptionButton" parent="." unique_id=1870993625]
+offset_left = 608.0
+offset_top = 128.0
+offset_right = 736.0
+offset_bottom = 159.0
+fit_to_longest_item = false
+item_count = 14
+popup/item_0/text = "Красный"
+popup/item_0/id = 0
+popup/item_1/text = "Тёмно-красный"
+popup/item_1/id = 1
+popup/item_2/text = "Светло-красный"
+popup/item_2/id = 2
+popup/item_3/text = "Синий"
+popup/item_3/id = 3
+popup/item_4/text = "Тёмно-синий"
+popup/item_4/id = 4
+popup/item_5/text = "Голубой"
+popup/item_5/id = 5
+popup/item_6/text = "Зелёный"
+popup/item_6/id = 6
+popup/item_7/text = "Тёмно-зелёный"
+popup/item_7/id = 7
+popup/item_8/text = "Светло-зелёный"
+popup/item_8/id = 8
+popup/item_9/text = "Розовый"
+popup/item_9/id = 9
+popup/item_10/text = "Фиолетовый"
+popup/item_10/id = 10
+popup/item_11/text = "Карий"
+popup/item_11/id = 11
+popup/item_12/text = "Чёрный"
+popup/item_12/id = 12
+popup/item_13/text = "Серый"
+popup/item_13/id = 13
+
+[node name="OptionButton_Height" type="OptionButton" parent="." unique_id=2138543185]
+offset_left = 768.0
+offset_top = 192.0
+offset_right = 896.0
+offset_bottom = 223.0
+fit_to_longest_item = false
+item_count = 5
+popup/item_0/text = "Крупный"
+popup/item_0/id = 0
+popup/item_1/text = "Высокий"
+popup/item_1/id = 1
+popup/item_2/text = "Нормальный"
+popup/item_2/id = 2
+popup/item_3/text = "Короткий"
+popup/item_3/id = 3
+popup/item_4/text = "Маленький"
+popup/item_4/id = 4
+
+[node name="OptionButton_Sex" type="OptionButton" parent="." unique_id=628970388]
+offset_left = 768.0
+offset_top = 128.0
+offset_right = 896.0
+offset_bottom = 159.0
+fit_to_longest_item = false
+item_count = 3
+popup/item_0/text = "Мужской"
+popup/item_0/id = 0
+popup/item_1/text = "Женский"
+popup/item_1/id = 1
+popup/item_2/text = "Никакой"
+popup/item_2/id = 2
+
+[node name="Label6" type="Label" parent="." unique_id=1761675089]
+offset_left = 768.0
+offset_top = 104.0
+offset_right = 859.0
+offset_bottom = 127.0
+text = "Пол"
+
+[node name="Label7" type="Label" parent="." unique_id=225347209]
+offset_left = 448.0
+offset_top = 232.0
+offset_right = 539.0
+offset_bottom = 255.0
+text = "Верх"
+
+[node name="OptionButton_Top" type="OptionButton" parent="." unique_id=1231393249]
+offset_left = 448.0
+offset_top = 256.0
+offset_right = 576.0
+offset_bottom = 287.0
+fit_to_longest_item = false
+item_count = 2
+popup/item_0/text = "Без"
+popup/item_0/id = 0
+popup/item_1/text = "Рубашка"
+popup/item_1/id = 1
+
+[node name="Label8" type="Label" parent="." unique_id=2101881675]
+offset_left = 608.0
+offset_top = 232.0
+offset_right = 699.0
+offset_bottom = 255.0
+text = "Цвет верха"
+
+[node name="OptionButton_TopColor" type="OptionButton" parent="." unique_id=2120547610]
+offset_left = 608.0
+offset_top = 256.0
+offset_right = 736.0
+offset_bottom = 287.0
+fit_to_longest_item = false
+item_count = 3
+popup/item_0/text = "Красный"
+popup/item_0/id = 0
+popup/item_1/text = "Синий"
+popup/item_1/id = 1
+popup/item_2/text = "Зелёный"
+popup/item_2/id = 2
+
+[node name="Label9" type="Label" parent="." unique_id=1858882394]
+offset_left = 448.0
+offset_top = 296.0
+offset_right = 539.0
+offset_bottom = 319.0
+text = "Низ"
+
+[node name="OptionButton_Bottom" type="OptionButton" parent="." unique_id=93021541]
+offset_left = 448.0
+offset_top = 320.0
+offset_right = 576.0
+offset_bottom = 351.0
+fit_to_longest_item = false
+item_count = 2
+popup/item_0/text = "Без"
+popup/item_0/id = 1
+popup/item_1/text = "Штаны"
+popup/item_1/id = 0
+
+[node name="Label10" type="Label" parent="." unique_id=1051299524]
+offset_left = 608.0
+offset_top = 296.0
+offset_right = 699.0
+offset_bottom = 319.0
+text = "Цвет низа"
+
+[node name="OptionButton_BottomColor" type="OptionButton" parent="." unique_id=124297629]
+offset_left = 608.0
+offset_top = 320.0
+offset_right = 736.0
+offset_bottom = 351.0
+fit_to_longest_item = false
+item_count = 3
+popup/item_0/text = "Красный"
+popup/item_0/id = 0
+popup/item_1/text = "Синий"
+popup/item_1/id = 1
+popup/item_2/text = "Зелёный"
+popup/item_2/id = 2
+
+[node name="Label11" type="Label" parent="." unique_id=1992451260]
+offset_left = 448.0
+offset_top = 360.0
+offset_right = 539.0
+offset_bottom = 383.0
+text = "Обувь"
+
+[node name="OptionButton_Shoes" type="OptionButton" parent="." unique_id=2049549412]
+offset_left = 448.0
+offset_top = 384.0
+offset_right = 576.0
+offset_bottom = 415.0
+fit_to_longest_item = false
+item_count = 2
+popup/item_0/text = "Без"
+popup/item_0/id = 1
+popup/item_1/text = "Ботинки"
+popup/item_1/id = 0
+
+[node name="Label12" type="Label" parent="." unique_id=2042923857]
+offset_left = 608.0
+offset_top = 360.0
+offset_right = 700.0
+offset_bottom = 383.0
+text = "Цвет обуви"
+
+[node name="OptionButton_ShoesColor" type="OptionButton" parent="." unique_id=454465440]
+offset_left = 608.0
+offset_top = 384.0
+offset_right = 736.0
+offset_bottom = 415.0
+fit_to_longest_item = false
+item_count = 3
+popup/item_0/text = "Красный"
+popup/item_0/id = 0
+popup/item_1/text = "Синий"
+popup/item_1/id = 1
+popup/item_2/text = "Зелёный"
+popup/item_2/id = 2
+
+[node name="AvatarPreview" parent="." unique_id=509952021 instance=ExtResource("2_q0b5v")]
+position = Vector2(112, 288)
+
+[node name="Label13" type="Label" parent="." unique_id=977536438]
+offset_left = 448.0
+offset_top = 40.0
+offset_right = 539.0
+offset_bottom = 63.0
+text = "Волосы (перед)"
+
+[node name="OptionButton_HairFront" type="OptionButton" parent="." unique_id=412535513]
+offset_left = 448.0
+offset_top = 64.0
+offset_right = 576.0
+offset_bottom = 95.0
+fit_to_longest_item = false
+
+[node name="Label14" type="Label" parent="." unique_id=499965148]
+offset_left = 608.0
+offset_top = 40.0
+offset_right = 711.0
+offset_bottom = 63.0
+text = "Волосы (зад)"
+
+[node name="OptionButton_HairBack" type="OptionButton" parent="." unique_id=2137224494]
+offset_left = 608.0
+offset_top = 64.0
+offset_right = 736.0
+offset_bottom = 95.0
+fit_to_longest_item = false
+
+[node name="OptionButton_Eyes" type="OptionButton" parent="." unique_id=982349982]
+offset_left = 448.0
+offset_top = 128.0
+offset_right = 576.0
+offset_bottom = 160.0
+
+[node name="Label15" type="Label" parent="." unique_id=1870829373]
+offset_left = 448.0
+offset_top = 104.0
+offset_right = 494.0
+offset_bottom = 127.0
+text = "Глаза"
+
+[node name="Label16" type="Label" parent="." unique_id=90217997]
+offset_left = 768.0
+offset_top = 232.0
+offset_right = 878.0
+offset_bottom = 255.0
+text = "Нижний верх"
+
+[node name="OptionButton_UnderTop" type="OptionButton" parent="." unique_id=253409286]
+offset_left = 768.0
+offset_top = 256.0
+offset_right = 896.0
+offset_bottom = 287.0
+fit_to_longest_item = false
+item_count = 2
+popup/item_0/text = "Без"
+popup/item_0/id = 0
+popup/item_1/text = "Рубашка"
+popup/item_1/id = 1
+
+[node name="Label17" type="Label" parent="." unique_id=741498765]
+offset_left = 768.0
+offset_top = 296.0
+offset_right = 870.0
+offset_bottom = 319.0
+text = "Нижний низ"
+
+[node name="OptionButton_UnderBottom" type="OptionButton" parent="." unique_id=448210406]
+offset_left = 768.0
+offset_top = 320.0
+offset_right = 896.0
+offset_bottom = 351.0
+fit_to_longest_item = false
+item_count = 2
+popup/item_0/text = "Без"
+popup/item_0/id = 1
+popup/item_1/text = "Штаны"
+popup/item_1/id = 0
+
+[node name="Label18" type="Label" parent="." unique_id=1429920132]
+offset_left = 768.0
+offset_top = 360.0
+offset_right = 859.0
+offset_bottom = 383.0
+text = "Носки"
+
+[node name="OptionButton_Legwear" type="OptionButton" parent="." unique_id=2142208442]
+offset_left = 768.0
+offset_top = 384.0
+offset_right = 896.0
+offset_bottom = 415.0
+fit_to_longest_item = false
+item_count = 2
+popup/item_0/text = "Без"
+popup/item_0/id = 1
+popup/item_1/text = "Ботинки"
+popup/item_1/id = 0
+
+[node name="Label19" type="Label" parent="." unique_id=1922473260]
+offset_left = 448.0
+offset_top = 168.0
+offset_right = 569.0
+offset_bottom = 191.0
+text = "Головной убор"
+
+[node name="OptionButton_Headwear" type="OptionButton" parent="." unique_id=831088758]
+offset_left = 448.0
+offset_top = 192.0
+offset_right = 576.0
+offset_bottom = 223.0
+fit_to_longest_item = false
+item_count = 2
+popup/item_0/text = "Без"
+popup/item_0/id = 0
+popup/item_1/text = "Рубашка"
+popup/item_1/id = 1
+
+[node name="Label20" type="Label" parent="." unique_id=1080865372]
+offset_left = 928.0
+offset_top = 232.0
+offset_right = 1057.0
+offset_bottom = 255.0
+text = "Цвет ниж верха"
+
+[node name="OptionButton_UnderTopColor" type="OptionButton" parent="." unique_id=140234719]
+offset_left = 928.0
+offset_top = 256.0
+offset_right = 1056.0
+offset_bottom = 287.0
+fit_to_longest_item = false
+item_count = 3
+popup/item_0/text = "Красный"
+popup/item_0/id = 0
+popup/item_1/text = "Синий"
+popup/item_1/id = 1
+popup/item_2/text = "Зелёный"
+popup/item_2/id = 2
+
+[node name="Label21" type="Label" parent="." unique_id=1495771950]
+offset_left = 928.0
+offset_top = 296.0
+offset_right = 1049.0
+offset_bottom = 319.0
+text = "Цвет ниж низа"
+
+[node name="OptionButton_UnderBottomColor" type="OptionButton" parent="." unique_id=1294191475]
+offset_left = 928.0
+offset_top = 320.0
+offset_right = 1056.0
+offset_bottom = 351.0
+fit_to_longest_item = false
+item_count = 3
+popup/item_0/text = "Красный"
+popup/item_0/id = 0
+popup/item_1/text = "Синий"
+popup/item_1/id = 1
+popup/item_2/text = "Зелёный"
+popup/item_2/id = 2
+
+[node name="Label22" type="Label" parent="." unique_id=276064291]
+offset_left = 928.0
+offset_top = 360.0
+offset_right = 1028.0
+offset_bottom = 383.0
+text = "Цвет носков"
+
+[node name="OptionButton_LegwearColor" type="OptionButton" parent="." unique_id=1265332981]
+offset_left = 928.0
+offset_top = 384.0
+offset_right = 1056.0
+offset_bottom = 415.0
+fit_to_longest_item = false
+item_count = 3
+popup/item_0/text = "Красный"
+popup/item_0/id = 0
+popup/item_1/text = "Синий"
+popup/item_1/id = 1
+popup/item_2/text = "Зелёный"
+popup/item_2/id = 2
+
+[node name="Label23" type="Label" parent="." unique_id=98134189]
+offset_left = 608.0
+offset_top = 168.0
+offset_right = 730.0
+offset_bottom = 191.0
+text = "Цвет гол убора"
+
+[node name="OptionButton_HeadwearColor" type="OptionButton" parent="." unique_id=397220773]
+offset_left = 608.0
+offset_top = 192.0
+offset_right = 736.0
+offset_bottom = 223.0
+fit_to_longest_item = false
+item_count = 3
+popup/item_0/text = "Красный"
+popup/item_0/id = 0
+popup/item_1/text = "Синий"
+popup/item_1/id = 1
+popup/item_2/text = "Зелёный"
+popup/item_2/id = 2
+
+[connection signal="pressed" from="CreateButton" to="." method="_on_create_button_pressed"]
+[connection signal="item_selected" from="OptionButton_HairColor" to="." method="_on_hair_color_option_item_selected"]
+[connection signal="item_selected" from="OptionButton_EyesColor" to="." method="_on_eyes_color_option_item_selected"]
+[connection signal="item_selected" from="OptionButton_Sex" to="." method="_on_sex_option_item_selected"]
+[connection signal="item_selected" from="OptionButton_Top" to="." method="_on_top_option_item_selected"]
+[connection signal="item_selected" from="OptionButton_TopColor" to="." method="_on_top_color_option_item_selected"]
+[connection signal="item_selected" from="OptionButton_Bottom" to="." method="_on_bottom_option_item_selected"]
+[connection signal="item_selected" from="OptionButton_BottomColor" to="." method="_on_bottom_color_option_item_selected"]
+[connection signal="item_selected" from="OptionButton_Shoes" to="." method="_on_shoes_option_item_selected"]
+[connection signal="item_selected" from="OptionButton_ShoesColor" to="." method="_on_shoes_color_option_item_selected"]
+[connection signal="item_selected" from="OptionButton_HairFront" to="." method="_on_hair_front_option_item_selected"]
+[connection signal="item_selected" from="OptionButton_HairBack" to="." method="_on_hair_back_option_item_selected"]
+[connection signal="item_selected" from="OptionButton_Eyes" to="." method="_on_eyes_option_item_selected"]
+[connection signal="item_selected" from="OptionButton_UnderTop" to="." method="_on_under_top_option_item_selected"]
+[connection signal="item_selected" from="OptionButton_UnderBottom" to="." method="_on_under_bottom_option_item_selected"]
+[connection signal="item_selected" from="OptionButton_Legwear" to="." method="_on_legwear_option_item_selected"]
+[connection signal="item_selected" from="OptionButton_Headwear" to="." method="_on_headwear_option_item_selected"]
+[connection signal="item_selected" from="OptionButton_UnderTopColor" to="." method="_on_under_top_color_option_item_selected"]
+[connection signal="item_selected" from="OptionButton_UnderBottomColor" to="." method="_on_under_bottom_color_option_item_selected"]
+[connection signal="item_selected" from="OptionButton_LegwearColor" to="." method="_on_legwear_color_option_item_selected"]
+[connection signal="item_selected" from="OptionButton_HeadwearColor" to="." method="_on_headwear_color_option_item_selected"]

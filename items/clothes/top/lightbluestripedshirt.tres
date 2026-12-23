@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://d4ihtetr1ueqd"]
+
+[ext_resource type="Script" uid="uid://qamdfgx7finl" path="res://scripts/ItemData.gd" id="1_er5cd"]
+
+[resource]
+script = ExtResource("1_er5cd")
+display_name = "Синий полосатый свитер"
+file_name = "lightbluestripedshirt"
+category = "top"
+can_colorize = false
+temperature = 3.0
+durability = 200.0
+defense = 2.0
+magic_defense = 5.0
+weight = 1.0
+description = "Несмотря ни на что, это все еще ты."
+metadata/_custom_type_script = "uid://qamdfgx7finl"

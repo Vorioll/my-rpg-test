@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://bgyk6rat4rgxc"]
+
+[ext_resource type="Script" uid="uid://bd1fnndrp8d3l" path="res://scenes/character_avatar.gd" id="1_xhalv"]
+
+[node name="CharacterAvatar" type="Node2D" unique_id=509952021]
+texture_filter = 1
+script = ExtResource("1_xhalv")
+
+[node name="Character" type="Node2D" parent="." unique_id=1762330096]
+texture_filter = 1
+position = Vector2(120, 156)
+
+[node name="BodyColor" type="Sprite2D" parent="Character" unique_id=2107232453]
+texture_filter = 1
+
+[node name="BodyOutline" type="Sprite2D" parent="Character" unique_id=224822965]
+texture_filter = 1
+
+[node name="Face" type="Node2D" parent="Character" unique_id=608580440]
+texture_filter = 1
+
+[node name="Eyebrows" type="Sprite2D" parent="Character/Face" unique_id=214771993]
+texture_filter = 1
+
+[node name="EyesWhite" type="Sprite2D" parent="Character/Face" unique_id=2113739839]
+texture_filter = 1
+
+[node name="EyesIris" type="Sprite2D" parent="Character/Face" unique_id=1331398299]
+texture_filter = 1
+
+[node name="Mouth" type="Sprite2D" parent="Character/Face" unique_id=280036928]
+texture_filter = 1
+
+[node name="HairBack" type="Sprite2D" parent="Character" unique_id=1255812998]
+texture_filter = 1
+
+[node name="HairFront" type="Sprite2D" parent="Character" unique_id=2068825855]
+texture_filter = 1
+
+[node name="Clothes" type="Sprite2D" parent="Character" unique_id=1397630587]
+texture_filter = 1
+
+[node name="Headwear" type="Sprite2D" parent="Character/Clothes" unique_id=176454859]
+texture_filter = 1
+
+[node name="UnderTop" type="Sprite2D" parent="Character/Clothes" unique_id=604303182]
+texture_filter = 1
+
+[node name="UnderBottom" type="Sprite2D" parent="Character/Clothes" unique_id=1171088606]
+texture_filter = 1
+
+[node name="Bottom" type="Sprite2D" parent="Character/Clothes" unique_id=265872246]
+texture_filter = 1
+
+[node name="Top" type="Sprite2D" parent="Character/Clothes" unique_id=1375988056]
+texture_filter = 1
+
+[node name="Legwear" type="Sprite2D" parent="Character/Clothes" unique_id=1317761271]
+texture_filter = 1
+
+[node name="Shoes" type="Sprite2D" parent="Character/Clothes" unique_id=1949013094]
+texture_filter = 1

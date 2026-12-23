@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b1setjagctqoo"]
+
+[ext_resource type="Script" uid="uid://qamdfgx7finl" path="res://scripts/ItemData.gd" id="1_dpen2"]
+
+[resource]
+script = ExtResource("1_dpen2")
+display_name = "Штаны"
+file_name = "pants"
+category = "bottom"
+temperature = 0.5
+durability = 70.0
+defense = 0.3
+magic_defense = 0.1
+weight = 0.4
+description = "Обыкновенные штаны."
+metadata/_custom_type_script = "uid://qamdfgx7finl"

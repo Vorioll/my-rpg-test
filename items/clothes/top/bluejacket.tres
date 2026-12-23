@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://8u1nru0f4otk"]
+
+[ext_resource type="Script" uid="uid://qamdfgx7finl" path="res://scripts/ItemData.gd" id="1_of3wb"]
+
+[resource]
+script = ExtResource("1_of3wb")
+display_name = "Синяя куртка"
+file_name = "bluejacket"
+category = "top"
+can_colorize = false
+temperature = 3.0
+durability = 200.0
+defense = 5.0
+magic_defense = 15.0
+weight = 1.5
+description = "Ты чувствуешь непреодолимое желание рассказать миру скеле-ТОННУ шуток"
+metadata/_custom_type_script = "uid://qamdfgx7finl"

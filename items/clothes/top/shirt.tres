@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://d3g8qm6oorre8"]
+
+[ext_resource type="Script" uid="uid://qamdfgx7finl" path="res://scripts/ItemData.gd" id="1_ygmoq"]
+
+[resource]
+script = ExtResource("1_ygmoq")
+display_name = "Рубашка"
+file_name = "shirt"
+category = "top"
+temperature = 0.2
+durability = 50.0
+defense = 0.1
+weight = 0.2
+description = "Простая тонкая рубашка. Едва ли защищает от холода"
+metadata/_custom_type_script = "uid://qamdfgx7finl"

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bqfmm1cudwv1p"]
+
+[ext_resource type="Script" uid="uid://qamdfgx7finl" path="res://scripts/ItemData.gd" id="1_w461d"]
+
+[resource]
+script = ExtResource("1_w461d")
+display_name = "Туфли"
+file_name = "shoes"
+category = "shoes"
+temperature = 0.1
+durability = 100.0
+defense = 0.2
+weight = 0.2
+description = "Обыкновенные туфли. Значительно удобнее, чем босиком."
+metadata/_custom_type_script = "uid://qamdfgx7finl"

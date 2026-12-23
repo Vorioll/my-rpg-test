@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://bk5vw4oflcpc5"]
+
+[ext_resource type="Script" uid="uid://qamdfgx7finl" path="res://scripts/ItemData.gd" id="1_pjkco"]
+
+[resource]
+script = ExtResource("1_pjkco")
+display_name = "Трусики"
+file_name = "panties"
+category = "under_bottom"
+temperature = 0.1
+durability = 30.0
+defense = 0.1
+metadata/_custom_type_script = "uid://qamdfgx7finl"

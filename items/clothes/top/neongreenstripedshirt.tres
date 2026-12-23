@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://b615u4vkyj5x1"]
+
+[ext_resource type="Script" uid="uid://qamdfgx7finl" path="res://scripts/ItemData.gd" id="1_c00yc"]
+
+[resource]
+script = ExtResource("1_c00yc")
+display_name = "Зелёный полосатый свитер"
+file_name = "neongreenstripedshirt"
+category = "top"
+can_colorize = false
+temperature = 3.0
+durability = 200.0
+defense = 2.0
+magic_defense = 5.0
+weight = 1.0
+description = "Ты отличный партнер. Мы всегда будем вместе, не так ли?"
+metadata/_custom_type_script = "uid://qamdfgx7finl"

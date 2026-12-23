@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://h6km25gn7k6y"]
+
+[ext_resource type="Script" uid="uid://qamdfgx7finl" path="res://scripts/ItemData.gd" id="1_7l1r8"]
+
+[resource]
+script = ExtResource("1_7l1r8")
+display_name = "Боксеры"
+file_name = "boxers"
+category = "under_bottom"
+temperature = 0.1
+durability = 30.0
+defense = 0.1
+description = "Простые мужские боксеры."
+metadata/_custom_type_script = "uid://qamdfgx7finl"
