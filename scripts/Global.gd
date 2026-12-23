@@ -6,6 +6,33 @@ func get_item_by_file_name(category: String, file_name: String) -> ItemData:
 	var path = "res://items/clothes/%s/%s.tres" % [category, file_name]
 	return load(path) if ResourceLoader.exists(path) else null
 
+const SAVES_DIR := "user://saves"
+
+func save_character(data: CharacterData, slot_name: String) -> bool:
+	DirAccess.make_dir_recursive_absolute(SAVES_DIR)
+	var path := "%s/%s.tres" % [SAVES_DIR, slot_name]
+	var err := ResourceSaver.save(data, path)
+	if err != OK:
+		push_error("Не удалось сохранить: %s" % err)
+		return false
+	return true
+
+func load_character(slot_name: String) -> CharacterData:
+	var path := "%s/%s.tres" % [SAVES_DIR, slot_name]
+	if not ResourceLoader.exists(path):
+		return null
+	return ResourceLoader.load(path) as CharacterData
+
+func list_save_slots() -> PackedStringArray:
+	if not DirAccess.dir_exists_absolute(SAVES_DIR):
+		return PackedStringArray()
+	var files := DirAccess.get_files_at(SAVES_DIR)
+	var names := PackedStringArray()
+	for f in files:
+		if f.ends_with(".tres"):
+			names.append(f.get_basename())
+	return names
+
 # Словари для сопоставления отображаемого имени (русского) → имя файла (английское)
 var sex_display_to_file = {
 	"Женский": "female",
@@ -91,8 +118,8 @@ var hair_back_display_to_file = {
 	"Причёска 3": "hair3",
 }
 var eyes_display_to_file = {
-	"Без": "none",
 	"Обычные": "default",
+	"Без": "none",
 	"Обычные2": "default2",
 	"Обычные3": "default3",
 	"Обычные4": "default4",
@@ -102,17 +129,17 @@ var eyes_display_to_file = {
 var color_map = {
 	# Основные цвета (приглушённые)
 	"Белый": Color(0.95, 0.95, 0.95),   # почти белый, но не ослепляет
-	"Чёрный": Color(0.18, 0.18, 0.18),  # как у тебя, только чуть темнее для контраста
-	"Красный": Color(0.78, 0.20, 0.20), # благородный тёмно-красный
-	"Синий": Color(0.22, 0.45, 0.75),   # глубокий, насыщенный синий
-	"Зелёный": Color(0.25, 0.60, 0.30), # приятный изумрудный
-	"Жёлтый": Color(0.80, 0.75, 0.15),  # тёплый, не кислотный
-	"Оранжевый": Color(0.85, 0.50, 0.15), # мягкий апельсиновый
-	"Фиолетовый": Color(0.55, 0.20, 0.55), # насыщенный, но не кричащий
-	"Розовый": Color(0.90, 0.50, 0.65), # нежный пудровый розовый
-	"Коричневый": Color(0.50, 0.30, 0.15), # тёплый шоколадный
+	"Чёрный": Color(0.18, 0.18, 0.18),
+	"Красный": Color(0.78, 0.20, 0.20),
+	"Синий": Color(0.22, 0.45, 0.75),
+	"Зелёный": Color(0.25, 0.60, 0.30),
+	"Жёлтый": Color(0.80, 0.75, 0.15),
+	"Оранжевый": Color(0.85, 0.50, 0.15),
+	"Фиолетовый": Color(0.55, 0.20, 0.55),
+	"Розовый": Color(0.90, 0.50, 0.65),
+	"Коричневый": Color(0.50, 0.30, 0.15),
 	"Серый": Color(0.60, 0.60, 0.60),   # средний серый
-	"Бирюзовый": Color(0.10, 0.70, 0.70), # спокойный аквамарин
+	"Бирюзовый": Color(0.10, 0.70, 0.70),
 
 	# Новые оттенки
 	"Тёмно-красный": Color(0.55, 0.10, 0.10),

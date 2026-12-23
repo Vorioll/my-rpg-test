@@ -42,6 +42,12 @@ var previous_colors = {}
 # Кнопка создания
 @onready var create_button = $CreateButton
 
+# Кнопки сохранения и загрузки внешности
+@onready var save_button: Button = $SaveButton
+@onready var save_name: LineEdit = $SaveName
+@onready var load_button: OptionButton = $LoadButton
+@onready var execute_load_button: Button = $ExecuteLoadButton
+
 var character = CharacterData.new()
 
 func _ready():
@@ -65,6 +71,7 @@ func _ready():
 	avatar.set_legwear_color(Color.WHITE)
 	avatar.set_hair_front_color(Color.WHITE)
 	avatar.set_hair_back_color(Color.WHITE)
+	_refresh_load_slots()
 
 func populate_options(): # Очистить опции OptionButton и вставить из словарей Global.gd
 	sex_option.clear() # Опции для пола персонажа
@@ -270,36 +277,50 @@ func update_color_option_state(category: String, display_name: String):
 # Обработчики выбора одежды (показывают изменение выбора на AvatarPreview)
 func _on_headwear_option_item_selected(index: int): # Одежда головной убор
 	var display_name = headwear_option.get_item_text(index)
+	if is_loading:
+		return
 	avatar.set_headwear(display_name)
 	update_color_option_state("headwear", display_name)
 
 func _on_top_option_item_selected(index: int): # Одежда-верх
 	var display_name = top_option.get_item_text(index)
+	if is_loading:
+		return
 	avatar.set_top(display_name)
 	update_color_option_state("top", display_name)
 
 func _on_bottom_option_item_selected(index: int): # Одежда-низ
 	var display_name = bottom_option.get_item_text(index)
+	if is_loading:
+		return
 	avatar.set_bottom(display_name)
 	update_color_option_state("bottom", display_name)
 
 func _on_under_top_option_item_selected(index: int): # Одежда-нижний слой-верх
 	var display_name = under_top_option.get_item_text(index)
+	if is_loading:
+		return
 	avatar.set_under_top(display_name)
 	update_color_option_state("under_top", display_name)
 
 func _on_under_bottom_option_item_selected(index: int): # Одежда-нижний слой-низ
 	var display_name = under_bottom_option.get_item_text(index)
+	if is_loading:
+		return
 	avatar.set_under_bottom(display_name)
 	update_color_option_state("under_bottom", display_name)
 
 func _on_shoes_option_item_selected(index: int): # Обувь
 	var display_name = shoes_option.get_item_text(index)
+	if is_loading:
+		return
 	avatar.set_shoes(display_name)
 	update_color_option_state("shoes", display_name)
 
 func _on_legwear_option_item_selected(index: int): # Носки
 	var display_name = legwear_option.get_item_text(index)
+	if is_loading:
+		return
 	avatar.set_legwear(display_name)
 	update_color_option_state("legwear", display_name)
 
@@ -307,11 +328,15 @@ func _on_legwear_option_item_selected(index: int): # Носки
 func _on_headwear_color_option_item_selected(index: int): # Цвет головного убора
 	var color_name = headwear_color_option.get_item_text(index)
 	var color = Global.color_map[color_name]
+	if is_loading:
+		return
 	avatar.set_headwear_color(color)
 
 func _on_top_color_option_item_selected(index: int): # Цвет одежды-верха
 	var color_name = top_color_option.get_item_text(index) # Проверка блокировки can_colorize == false
 	var color = Global.color_map[color_name]
+	if is_loading:
+		return
 	avatar.set_top_color(color)
 	# Сохраняем выбранный цвет
 	if character:
@@ -321,67 +346,87 @@ func _on_top_color_option_item_selected(index: int): # Цвет одежды-в�
 func _on_bottom_color_option_item_selected(index: int): # Цвет одежды-низа
 	var color_name = bottom_color_option.get_item_text(index)
 	var color = Global.color_map[color_name]
+	if is_loading:
+		return
 	avatar.set_bottom_color(color)
 
 func _on_under_top_color_option_item_selected(index: int): # Цвет нижней одежды-верха
 	var color_name = under_top_color_option.get_item_text(index)
 	var color = Global.color_map[color_name]
+	if is_loading:
+		return
 	avatar.set_under_top_color(color)
 
 func _on_under_bottom_color_option_item_selected(index: int): # Цвет нижней одежды-низа
 	var color_name = under_bottom_color_option.get_item_text(index)
 	var color = Global.color_map[color_name]
+	if is_loading:
+		return
 	avatar.set_under_bottom_color(color)
 
 func _on_shoes_color_option_item_selected(index: int): # Цвет обуви
 	var color_name = shoes_color_option.get_item_text(index)
 	var color = Global.color_map[color_name]
+	if is_loading:
+		return
 	avatar.set_shoes_color(color)
 
 func _on_legwear_color_option_item_selected(index: int): # Цвет носков
 	var color_name = legwear_color_option.get_item_text(index)
 	var color = Global.color_map[color_name]
+	if is_loading:
+		return
 	avatar.set_legwear_color(color)
 
 func _on_hair_front_option_item_selected(index: int): # Передний слой волос, НЕ ЦВЕТ
 	var display_name = hair_front_option.get_item_text(index)
+	if is_loading:
+		return
 	avatar.set_hair_front(display_name)
 	
 func _on_hair_back_option_item_selected(index: int): # Задний слой волос, НЕ ЦВЕТ
 	var display_name = hair_back_option.get_item_text(index)
+	if is_loading:
+		return
 	avatar.set_hair_back(display_name)
 
 func _on_hair_color_option_item_selected(index: int): # Цвет волос, все слои
 	var color_name = hair_color_option.get_item_text(index)
 	var color = Global.color_map[color_name]
+	if is_loading:
+		return
 	avatar.set_hair_front_color(color)
 	avatar.set_hair_back_color(color)
 
 func _on_eyes_color_option_item_selected(index: int): # Цвет глаз, радужка
 	var color_name = eyes_color_option.get_item_text(index)
 	var color = Global.color_map[color_name]
+	if is_loading:
+		return
 	avatar.set_eyes_color(color)
 
 func _on_eyes_option_item_selected(index: int): # Стиль глаз, два слоя, НЕ ЦВЕТ
 	var display_name = eyes_option.get_item_text(index)
+	if is_loading:
+		return
 	avatar.set_eyes(display_name)  # один вызов вместо двух eyes_white и eyes_iris!
 
 func _on_sex_option_item_selected(index: int): # Пол персонажа
 	var display_name = sex_option.get_item_text(index)
+	if is_loading:
+		return
 	avatar.set_sex(display_name)
 
 # Кнопка "Создать"
-func _on_create_button_pressed():
-	# Сохраняем имя
+# Сбор всех данных из UI в character. Общая для "Создать" и "Сохранить".
+func _collect_ui_into_character() -> void:
 	character.name = name_input.text
-	# Сохраняем черты персонажа
 	character.traits = {
 		"Силач": strength_check.button_pressed,
 		"Вор": thief_check.button_pressed,
 		"Дипломат": diplomacy_check.button_pressed,
 		"Параноик": paranoic_check.button_pressed
 	}
-	# Сохраняем внешность персонажа
 	character.appearance = {
 		"Волосы (перед)": hair_front_option.get_item_text(hair_front_option.selected),
 		"Волосы (зад)": hair_back_option.get_item_text(hair_back_option.selected),
@@ -391,7 +436,6 @@ func _on_create_button_pressed():
 		"Рост": height.get_item_text(height.selected),
 		"Пол": sex_option.get_item_text(sex_option.selected)
 	}
-	# Сохраняем выбранные стили одежды
 	character.appearance["headwear"] = headwear_option.get_item_text(headwear_option.selected)
 	character.appearance["top"] = top_option.get_item_text(top_option.selected)
 	character.appearance["bottom"] = bottom_option.get_item_text(bottom_option.selected)
@@ -399,7 +443,6 @@ func _on_create_button_pressed():
 	character.appearance["under_bottom"] = under_bottom_option.get_item_text(under_bottom_option.selected)
 	character.appearance["shoes"] = shoes_option.get_item_text(shoes_option.selected)
 	character.appearance["legwear"] = legwear_option.get_item_text(legwear_option.selected)
-	# Сохраняем выбранные цвета (сохраняем названия, можно и Color объект)
 	character.appearance["headwear_color"] = headwear_color_option.get_item_text(headwear_color_option.selected)
 	character.appearance["top_color"] = top_color_option.get_item_text(top_color_option.selected)
 	character.appearance["bottom_color"] = bottom_color_option.get_item_text(bottom_color_option.selected)
@@ -407,14 +450,129 @@ func _on_create_button_pressed():
 	character.appearance["under_bottom_color"] = under_bottom_color_option.get_item_text(under_bottom_color_option.selected)
 	character.appearance["shoes_color"] = shoes_color_option.get_item_text(shoes_color_option.selected)
 	character.appearance["legwear_color"] = legwear_color_option.get_item_text(legwear_color_option.selected)
-	
-	# Сохраняем в глобальный синглтон
+
+func _refresh_load_slots() -> void:
+	load_button.clear()
+	var slots := Global.list_save_slots()
+	if slots.is_empty():
+		load_button.add_item("(нет сохранений)")
+		load_button.disabled = true
+		execute_load_button.disabled = true
+		return
+	load_button.disabled = false
+	execute_load_button.disabled = false
+	for s in slots:
+		load_button.add_item(s)
+
+func _on_create_button_pressed() -> void:
+	_collect_ui_into_character()
 	Global.character_data = character
-	
-	# Переход на следующую сцену (замени на свою)
 	get_tree().change_scene_to_file("res://scenes/CharacterAvatar.tscn")
-	
-	# Проверка сохранённых данных
 	print("Создан персонаж ", character.name)
 	print("Черты: ", character.traits)
 	print("Внешность: ", character.appearance)
+
+
+func _on_save_button_pressed() -> void:
+	_collect_ui_into_character()
+	var slot := _resolve_save_slot_name()
+	if Global.save_character(character, slot):
+		print("Сохранено: ", slot)
+	else:
+		push_error("Не удалось сохранить персонажа")
+
+
+# Придумывает имя файла: из SaveName → из имени персонажа → из времени
+func _resolve_save_slot_name() -> String:
+	var raw := save_name.text.strip_edges()
+	if raw.is_empty():
+		raw = character.name.strip_edges()
+	if raw.is_empty():
+		raw = "character_%d" % Time.get_unix_time_from_system()
+	return _sanitize_filename(raw)
+
+
+# Заменяет символы, недопустимые в имени файла
+func _sanitize_filename(s: String) -> String:
+	for ch in ["/", "\\", ":", "*", "?", "\"", "<", ">", "|"]:
+		s = s.replace(ch, "_")
+	return s
+
+var is_loading := false
+
+# Находит в OptionButton строку с текстом и выбирает её.
+func _select_in_option(option: OptionButton, text: String) -> void:
+	if option == null:
+		return
+	for i in option.item_count:
+		if option.get_item_text(i) == text:
+			option.select(i)
+			return
+	push_warning("В %s не найдено: %s" % [option.name, text])
+
+func _appearance_option_map() -> Dictionary:
+	return {
+		"Волосы (перед)": hair_front_option,
+		"Волосы (зад)": hair_back_option,
+		"Цвет волос": hair_color_option,
+		"Цвет глаз": eyes_color_option,
+		"Стиль глаз": eyes_option,
+		"Рост": height,
+		"Пол": sex_option,
+		"headwear": headwear_option,
+		"top": top_option,
+		"bottom": bottom_option,
+		"under_top": under_top_option,
+		"under_bottom": under_bottom_option,
+		"shoes": shoes_option,
+		"legwear": legwear_option,
+		"headwear_color": headwear_color_option,
+		"top_color": top_color_option,
+		"bottom_color": bottom_color_option,
+		"under_top_color": under_top_color_option,
+		"under_bottom_color": under_bottom_color_option,
+		"shoes_color": shoes_color_option,
+		"legwear_color": legwear_color_option,
+	}
+
+func _apply_character_to_ui(data: CharacterData) -> void:
+	name_input.text = data.name
+
+	# Черты — через set_pressed_no_signal, чтобы не дёргать сигналы
+	strength_check.set_pressed_no_signal(data.traits.get("Силач", false))
+	thief_check.set_pressed_no_signal(data.traits.get("Вор", false))
+	diplomacy_check.set_pressed_no_signal(data.traits.get("Дипломат", false))
+	paranoic_check.set_pressed_no_signal(data.traits.get("Параноик", false))
+
+	# Внешность — циклом по словарю
+	var map := _appearance_option_map()
+	for key in map:
+		var value: String = data.appearance.get(key, "")
+		_select_in_option(map[key], value)
+
+func _refresh_avatar_preview() -> void:
+	# 1) Полное обновление визуала аватара
+	avatar.apply_data(character)
+	# 2) Обновить enabled/disabled у color-опций под загруженную одежду
+	for category in ["headwear", "top", "bottom", "under_top", "under_bottom", "shoes", "legwear"]:
+		update_color_option_state(category, character.appearance.get(category, ""))
+
+func _on_execute_load_button_pressed() -> void:
+	if load_button.disabled or load_button.item_count == 0:
+		return
+	var slot := load_button.get_item_text(load_button.selected)
+	var data := Global.load_character(slot)
+	if data == null:
+		push_warning("Не удалось загрузить слот: %s" % slot)
+		return
+
+	is_loading = true
+	character = data
+	Global.character_data = data
+	_apply_character_to_ui(data)
+	is_loading = false
+
+	# Обновить превью аватара
+	_refresh_avatar_preview()
+
+	print("Загружен персонаж: ", data.name, " из слота ", slot)
