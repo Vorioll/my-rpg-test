@@ -21,7 +21,7 @@ func load_character(slot_name: String) -> CharacterData:
 	var path := "%s/%s.tres" % [SAVES_DIR, slot_name]
 	if not ResourceLoader.exists(path):
 		return null
-	return ResourceLoader.load(path) as CharacterData
+	return ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE) as CharacterData
 
 func list_save_slots() -> PackedStringArray:
 	if not DirAccess.dir_exists_absolute(SAVES_DIR):

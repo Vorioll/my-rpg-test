@@ -428,13 +428,13 @@ func _collect_ui_into_character() -> void:
 		"Параноик": paranoic_check.button_pressed
 	}
 	character.appearance = {
-		"Волосы (перед)": hair_front_option.get_item_text(hair_front_option.selected),
-		"Волосы (зад)": hair_back_option.get_item_text(hair_back_option.selected),
-		"Цвет волос": hair_color_option.get_item_text(hair_color_option.selected),
-		"Цвет глаз": eyes_color_option.get_item_text(eyes_color_option.selected),
-		"Стиль глаз": eyes_option.get_item_text(eyes_option.selected),
-		"Рост": height.get_item_text(height.selected),
-		"Пол": sex_option.get_item_text(sex_option.selected)
+		"hair_front": hair_front_option.get_item_text(hair_front_option.selected),
+		"hair_back": hair_back_option.get_item_text(hair_back_option.selected),
+		"hair_color": hair_color_option.get_item_text(hair_color_option.selected),
+		"eyes_color": eyes_color_option.get_item_text(eyes_color_option.selected),
+		"eyes": eyes_option.get_item_text(eyes_option.selected),
+		"body": sex_option.get_item_text(sex_option.selected),
+		"height": height.get_item_text(height.selected)
 	}
 	character.appearance["headwear"] = headwear_option.get_item_text(headwear_option.selected)
 	character.appearance["top"] = top_option.get_item_text(top_option.selected)
@@ -463,6 +463,9 @@ func _refresh_load_slots() -> void:
 	execute_load_button.disabled = false
 	for s in slots:
 		load_button.add_item(s)
+
+func _on_refresh_button_pressed() -> void:
+	_refresh_load_slots()
 
 func _on_create_button_pressed() -> void:
 	_collect_ui_into_character()
@@ -512,13 +515,13 @@ func _select_in_option(option: OptionButton, text: String) -> void:
 
 func _appearance_option_map() -> Dictionary:
 	return {
-		"Волосы (перед)": hair_front_option,
-		"Волосы (зад)": hair_back_option,
-		"Цвет волос": hair_color_option,
-		"Цвет глаз": eyes_color_option,
-		"Стиль глаз": eyes_option,
-		"Рост": height,
-		"Пол": sex_option,
+		"hair_front": hair_front_option,
+		"hair_back": hair_back_option,
+		"hair_color": hair_color_option,
+		"eyes_color": eyes_color_option,
+		"eyes": eyes_option,
+		"height": height,
+		"body": sex_option,
 		"headwear": headwear_option,
 		"top": top_option,
 		"bottom": bottom_option,

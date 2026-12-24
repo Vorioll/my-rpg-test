@@ -60,7 +60,15 @@ func _ready():
 	set_hair_back_color(Color.WHITE)
 
 func apply_data(data: CharacterData):
-	# Применяем одежду
+	# Применяем данные
+	if data.appearance.has("body"):
+		set_body(data.appearance["body"])
+	if data.appearance.has("eyes"):
+		set_eyes(data.appearance["eyes"])
+	if data.appearance.has("hair_front"):
+		set_hair_front(data.appearance["hair_front"])
+	if data.appearance.has("hair_back"):
+		set_hair_back(data.appearance["hair_back"])
 	if data.appearance.has("headwear"):
 		set_headwear(data.appearance["headwear"])
 	if data.appearance.has("top"):
@@ -71,18 +79,10 @@ func apply_data(data: CharacterData):
 		set_under_top(data.appearance["under_top"])
 	if data.appearance.has("under_bottom"):
 		set_under_bottom(data.appearance["under_bottom"])
-	if data.appearance.has("shoes"):
-		set_shoes(data.appearance["shoes"])
 	if data.appearance.has("legwear"):
 		set_legwear(data.appearance["legwear"])
-	if data.appearance.has("hair_front"):
-		set_hair_front(data.appearance["hair_front"])
-	if data.appearance.has("hair_back"):
-		set_hair_back(data.appearance["hair_back"])
-	if data.appearance.has("eyes"):
-		set_eyes(data.appearance["eyes"])
-	if data.appearance.has("body"):
-		set_body(data.appearance["body"])
+	if data.appearance.has("shoes"):
+		set_shoes(data.appearance["shoes"])
 	
 	# Применяем цвета
 	if data.appearance.has("headwear_color"):
@@ -101,11 +101,14 @@ func apply_data(data: CharacterData):
 		set_legwear_color(Global.color_map[data.appearance["legwear_color"]])
 	if data.appearance.has("eyes_color"):
 		set_eyes_color(Global.color_map[data.appearance["eyes_color"]])
+	if data.appearance.has("hair_color"):
+		set_hair_front_color(Global.color_map[data.appearance["hair_color"]])
+		set_hair_back_color(Global.color_map[data.appearance["hair_color"]])
 
 func set_sex(display_name: String):
 	if not Global.character_data:
 		Global.character_data = CharacterData.new()
-	Global.character_data.appearance["Пол"] = display_name
+	Global.character_data.appearance["body"] = display_name
 	set_body(display_name)
 	refresh_all_clothes()
 
@@ -141,8 +144,8 @@ func set_legwear(display_name: String):
 # --- Вспомогательные функции ---
 func get_sex_folder() -> String:
 	var folder = "female"
-	if Global.character_data and Global.character_data.appearance.has("Пол"):
-		var sex_display = Global.character_data.appearance["Пол"]
+	if Global.character_data and Global.character_data.appearance.has("body"):
+		var sex_display = Global.character_data.appearance["body"]
 		folder = Global.sex_display_to_file.get(sex_display, "female")
 	return folder
 

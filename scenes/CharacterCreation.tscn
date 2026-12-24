@@ -492,30 +492,37 @@ popup/item_2/text = "Зелёный"
 popup/item_2/id = 2
 
 [node name="SaveButton" type="Button" parent="." unique_id=328581182]
-offset_left = 64.0
-offset_top = 592.0
-offset_right = 160.0
-offset_bottom = 623.0
+offset_left = 384.0
+offset_top = 536.0
+offset_right = 480.0
+offset_bottom = 567.0
 text = "Сохранить"
 
 [node name="SaveName" type="LineEdit" parent="." unique_id=1576284883]
 offset_left = 64.0
 offset_top = 536.0
-offset_right = 384.0
+offset_right = 368.0
 offset_bottom = 567.0
 
 [node name="LoadButton" type="OptionButton" parent="." unique_id=2101076052]
-offset_left = 192.0
+offset_left = 176.0
 offset_top = 592.0
-offset_right = 384.0
+offset_right = 368.0
 offset_bottom = 623.8252
 
 [node name="ExecuteLoadButton" type="Button" parent="." unique_id=1078191067]
-offset_left = 400.0
+offset_left = 384.0
 offset_top = 592.0
-offset_right = 496.0
+offset_right = 480.0
 offset_bottom = 624.0
 text = "Загрузить"
+
+[node name="RefreshButton" type="Button" parent="." unique_id=321070014]
+offset_left = 64.0
+offset_top = 592.0
+offset_right = 160.0
+offset_bottom = 623.0
+text = "Обновить"
 
 [connection signal="pressed" from="CreateButton" to="." method="_on_create_button_pressed"]
 [connection signal="item_selected" from="OptionButton_HairColor" to="." method="_on_hair_color_option_item_selected"]
@@ -540,3 +547,4 @@ text = "Загрузить"
 [connection signal="item_selected" from="OptionButton_HeadwearColor" to="." method="_on_headwear_color_option_item_selected"]
 [connection signal="pressed" from="SaveButton" to="." method="_on_save_button_pressed"]
 [connection signal="pressed" from="ExecuteLoadButton" to="." method="_on_execute_load_button_pressed"]
+[connection signal="pressed" from="RefreshButton" to="." method="_on_refresh_button_pressed"]
