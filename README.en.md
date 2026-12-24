@@ -40,14 +40,22 @@ As of right now, layers are like this:
 - [x] Loading with `ResourceLoader` and `CACHE_MODE_IGNORE`
 - [x] Saves slots w/ "refresh" button
 - [ ] Fix dictionary duplicate in `Global`
-- [ ] Folder scan for styles instead of dictionaries
 
 ### Content
 - [x] Basic appearance options: Body/Sex, Eyes, Hair, Clothes
 
 ### Later
-- [ ] `MainGame` — character transfer into the game
+- [ ] Establish the root structure of the code so that it doesn’t fall apart later.
+- [ ] Increase the number of clothing sprites (at least 3 options for each clothing category for both genders).
+- [ ] Increase the number of body part sprites (at least 2 styles for eyes, mouth, eyebrows; at least 3–5 hairstyle options).
+- [ ] Separate the face part style sprites into sub‑folders so they can be distinguished from each other.
+- [ ] Increase the number of layers for shaping the character’s body.
+- [ ] Create code to display emotions, test run.
+- [ ] Create parameters whose changes will change the character's emotions.
+
+### Later-later
 - [ ] Folder scan
+- [ ] `MainGame` — character transfer into the game
 
 ## How to launch
 
