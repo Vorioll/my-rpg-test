@@ -57,16 +57,27 @@
 
 <details>
 <summary>Развернуть</summary>
+  
 res://
+
 ├── scenes/
+
 │ └── character_avatar.gd # визуальный контроллер аватара
+
 ├── scripts/
+
 │ ├── character_creation.gd # CharacterData (Resource)
+
 │ ├── Global.gd # синглтон: словари + save/load
+
 │ └── ItemData.gd # данные предмета одежды
+
 ├── sprites/
+
 │ └── characters/ # спрайты частей тела и одежды
+
 └── character_creation.gd # UI-контроллер сцены создания
+
 </details>
 
 ## Технические заметки
