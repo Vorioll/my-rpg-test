@@ -1,6 +1,6 @@
 # my-rpg-test
 
-[English](README.en.md) | [Русский](README.md)
+[Русский](README.md) | [English](README.en.md)
 
 Учусь Godot с помощью ИИ. Ревью, тест, графика - всё на мне. Стараюсь оставить как можно больше от себя, чем от машины.
 
