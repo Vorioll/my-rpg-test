@@ -23,7 +23,7 @@ As of right now, layers are like this:
 
 | What | Status |
 |---|---|
-| UI character creation | Done/not |
+| UI character creation | Done |
 | Appearance save / load | Done |
 | Saves reading | Done |
 | Emotions | Haven't started |
