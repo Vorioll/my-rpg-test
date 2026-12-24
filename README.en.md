@@ -10,11 +10,13 @@ Learning Godot with the help of AI. Review, testing, graphics, all done by my ha
 ## About project
 
 In future - text RPG with a wide freedom of choice for the player, with magic, with leveling, NPCs.
+
 Currently - character creator: can make your char have different appearance (hair, eyes, sex, clothes, colors),
 saving and loading done in '.tres'. There's no real gameplay yet.
 
 Working on expanding the character creation, pumping up the amount of
 available options and "layers" of which the player is created.
+
 As of right now, layers are like this:
 
 <img width="158" height="397" alt="123123123123" src="https://github.com/user-attachments/assets/4ec70ca9-24fc-4815-8437-59936a4d1f4a"/>
