@@ -2,7 +2,6 @@
 
 [English](README.en.md) | [Русский](README.md)
 
-Учусь Godot с помощью ИИ. Ревью, тест, графика - всё на мне. Стараюсь оставить как можно больше от себя, чем от машины.
 Learning Godot with the help of AI. Review, testing, graphics, all done by my hand. Doing my best to add more from myself than from the model.
 
 ![Godot](https://img.shields.io/badge/Godot-4.x-blue)
