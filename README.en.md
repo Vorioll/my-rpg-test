@@ -37,7 +37,7 @@ As of right now, layers are like this:
 - [x] Saving in `.tres` using `ResourceSaver`
 - [x] Loading with `ResourceLoader` and `CACHE_MODE_IGNORE`
 - [x] Saves slots w/ "refresh" button
-- [ ] Fix dictionary dublicate in `Global`
+- [ ] Fix dictionary duplicate in `Global`
 - [ ] Folder scan for styles instead of dictionaries
 
 ### Content
