@@ -57,16 +57,27 @@ As of right now, layers are like this:
 
 <details>
 <summary>Unfold</summary>
+  
 res://
+
 ├── scenes/
+
 │ └── character_avatar.gd # visual avatar controller
+
 ├── scripts/
+
 │ ├── character_creation.gd # CharacterData (Resource)
+
 │ ├── Global.gd # singleton: dictionaries + save/load
+
 │ └── ItemData.gd # data of "clothes" items
+
 ├── sprites/
+
 │ └── characters/ # sprites of body parts and clothes
+
 └── character_creation.gd # UI-controller of character creation scene
+
 </details>
 
 ## Tech notes
